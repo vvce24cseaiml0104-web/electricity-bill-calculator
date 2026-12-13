@@ -47,7 +47,11 @@ pipeline {
 
         stage('Docker Build') {
             steps {
-                bat 'docker build -t electricity-bill-calculator:latest .'
+                bat '''
+                set "PATH=C:\\Users\\Madhu Priya\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin;%PATH%"
+                docker --version
+                docker build -t electricity-bill-calculator:latest .
+                '''
             }
         }
     }
