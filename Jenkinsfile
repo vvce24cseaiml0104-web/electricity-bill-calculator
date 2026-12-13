@@ -1,10 +1,9 @@
-
 pipeline {
     agent any
 
     tools {
-        maven 'Maven'
         jdk 'JDK21'
+        maven 'Maven'
     }
 
     stages {
@@ -32,7 +31,7 @@ pipeline {
             steps {
                 withSonarQubeEnv('SonarQube') {
                     bat '''
-                    mvn sonar:sonar ^
+                    mvn org.sonarsource.scanner.maven:sonar-maven-plugin:3.11.0.3922:sonar ^
                     -Dsonar.projectKey=electricity-bill-calculator ^
                     -Dsonar.projectName=electricity-bill-calculator
                     '''
