@@ -26,13 +26,19 @@ jobs:
           cache: maven
 
       - name: Build Project
-        run: mvn clean compile
+        run: |
+          for attempt in 1 2 3; do
+            mvn -B -ntp clean compile && exit 0
+            echo "Retrying Maven build in 30 seconds..."
+            sleep 30
+          done
+          exit 1
 
       - name: Run Tests
-        run: mvn test
+        run: mvn -B -ntp test
 
       - name: Package Project
-        run: mvn package -DskipTests
+        run: mvn -B -ntp package -DskipTests
 
       - name: Upload JAR
         uses: actions/upload-artifact@v4
@@ -57,7 +63,7 @@ jobs:
           cache: maven
 
       - name: Build JAR
-        run: mvn clean package -DskipTests
+        run: mvn -B -ntp package -DskipTests
 
       - name: Build Docker Image
         run: docker build -t electricity-bill-calculator:latest .
